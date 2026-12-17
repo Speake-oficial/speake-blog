@@ -29,7 +29,12 @@ describe('middleware de negociação de Markdown', () => {
 		({ server, origin } = await startServer(0));
 	});
 
-	after(() => server.close());
+	// Fecha também conexões keep-alive do fetch para o processo sair sozinho.
+	after(async () => {
+		if (!server) return;
+		server.closeAllConnections();
+		await new Promise<void>((resolve, reject) => server.close((err) => (err ? reject(err) : resolve())));
+	});
 
 	test('home devolve Markdown para Accept: text/markdown', async () => {
 		const response = await get('/', 'text/markdown');

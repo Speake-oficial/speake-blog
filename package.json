@@ -10,6 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "pretest": "npm run build",
     "test": "node --test \"src/**/*.test.ts\" \"*.test.ts\"",
     "typecheck": "astro check",
     "og:images": "node scripts/gen-og-images.mjs",
